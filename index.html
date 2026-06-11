@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marte: O Guerreiro Cósmico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis de Cores */
+        :root {
+            --bg-dark: #0a0005;
+            --mars-red: #d32f2f;
+            --mars-light: #ff6659;
+            --mars-glow: #9a0007;
+            --text-light: #fbe9e7;
+            --gold: #ffc107;
+        }
+
+        /* Reset e Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top center, #3a0b12, var(--bg-dark));
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Cabeçalho */
+        header {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: var(--mars-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px var(--mars-glow);
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            color: #ffab91;
+            margin-bottom: 1rem;
+        }
+
+        /* Seção: Pilares (Flip Cards) */
+        .section-title {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            margin: 3rem 0 1.5rem;
+            color: var(--gold);
+        }
+
+        .pillars-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 300px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 102, 89, 0.2);
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, #2b080d, #1a0407);
+        }
+
+        .flip-card-front h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--mars-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .flip-card-front .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, var(--mars-glow), #4a0005);
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-back p {
+            font-size: 0.95rem;
+        }
+
+        /* Seção: Elementos (Tabs) */
+        .elements-container {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--mars-red);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--mars-red);
+            box-shadow: 0 0 15px var(--mars-glow);
+            transform: scale(1.05);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(26, 4, 7, 0.8);
+            border: 1px solid var(--mars-glow);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h3 {
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            margin-bottom: 1rem;
+        }
+
+        .tab-content h4 {
+            color: var(--mars-light);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        /* Rodapé / Nota do Astrólogo */
+        .astrologer-note {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: linear-gradient(90deg, transparent, rgba(211, 47, 47, 0.2), transparent);
+            border-left: 4px solid var(--gold);
+            border-right: 4px solid var(--gold);
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            animation: pulse 3s infinite;
+        }
+
+        /* Chamada para Ação (Livro Amazon) */
+        .book-cta {
+            background: linear-gradient(135deg, #4a0005, #1a0407);
+            border: 2px solid var(--mars-red);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 3rem auto 5rem;
+            box-shadow: 0 10px 30px rgba(211, 47, 47, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .book-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(211, 47, 47, 0.6);
+        }
+
+        .book-cta::before {
+            content: '📖';
+            font-size: 8rem;
+            position: absolute;
+            opacity: 0.03;
+            top: -20px;
+            right: -20px;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        .book-cta h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(255, 193, 7, 0.3);
+        }
+
+        .book-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #ffab91;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-amazon {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff9900, #ffb84d);
+            color: #111;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(255, 153, 0, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-amazon:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 153, 0, 0.6);
+            background: linear-gradient(45deg, #ffb84d, #ff9900);
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 193, 7, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .tabs { flex-direction: column; align-items: center; }
+            .tab-btn { width: 100%; max-width: 300px; }
+            .book-cta h3 { font-size: 1.8rem; }
+            .book-cta { margin: 2rem 1rem 4rem; padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Marte</h1>
+        <h2 style="font-family: 'Cinzel', serif; color: var(--gold); margin-bottom: 2rem;">O Guerreiro Cósmico</h2>
+        <p class="intro-text">Sabe aquele dia em que você acorda com sangue nos olhos, pronto para chutar a porta da frente e resolver todos os problemas da sua vida? Ou aquele momento em que um frio na barriga se transforma em uma vontade inabalável de ir atrás do que você quer?</p>
+        <p class="intro-text">Pois é, pode agradecer a Marte. Na astrologia, enquanto Vênus cuida do romance e dos cafunés, Marte é o "Red Bull" do zodíaco. Ele é o planeta da ação, do movimento e daquela energia primitiva que nos tira da cama. Se o Sol mostra quem você é, Marte mostra como você luta.</p>
+    </header>
+
+    <h2 class="section-title">🔥 Os Quatro Pilares de Marte 🔥</h2>
+    <div class="pillars-container">
+        <!-- Pilar 1 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="icon">💪</div>
+                    <h3>Força</h3>
+                    <p>Passe o mouse para revelar</p>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Força</h3>
+                    <p>Marte não está nem aí para a força bruta de academia (embora adore uma endorfina). A força marcial é a resiliência pura, a capacidade de aguentar o tranco, levantar após a queda e continuar marchando.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Pilar 2 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="icon">🦁</div>
+                    <h3>Coragem</h3>
+                    <p>Passe o mouse para revelar</p>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Coragem</h3>
+                    <p>Sabe o medo? Marte sente medo, sim, mas vai com medo mesmo. É o impulso que te faz falar o que precisa ser dito, pedir demissão daquele emprego tóxico ou se declarar para o crush.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Pilar 3 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="icon">🎯</div>
+                    <h3>Desejo</h3>
+                    <p>Passe o mouse para revelar</p>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Desejo</h3>
+                    <p>O desejo de conquista. É o "eu quero, eu posso, eu vou ter". É a chama que te impede de ser um mero espectador da própria vida.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Pilar 4 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="icon">⚡</div>
+                    <h3>Poder de Ação</h3>
+                    <p>Passe o mouse para revelar</p>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Poder de Ação</h3>
+                    <p>O maior inimigo de Marte é a procrastinação. Ele é o gatilho. Significa transformar "eu devia fazer isso" em "já fiz e já estou no próximo projeto".</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">🗺️ Marte nos Elementos 🗺️</h2>
+    <div class="elements-container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('fogo')">Fogo ♈ ♌ ♐</button>
+            <button class="tab-btn" onclick="openTab('terra')">Terra ♉ ♍ ♑</button>
+            <button class="tab-btn" onclick="openTab('ar')">Ar ♊ ♎ ♒</button>
+            <button class="tab-btn" onclick="openTab('agua')">Água ♋ ♏ ♓</button>
+        </div>
+
+        <div id="fogo" class="tab-content active">
+            <h3>Marte em Signos de Fogo</h3>
+            <h4>O Estilo: "Vim, vi e venci (e se reclamar, venço de novo)."</h4>
+            <p>Aqui, Marte está em casa (especialmente em Áries). A força é explosiva, a coragem é quase irresponsável e o desejo é imediatista. Se eles querem algo, querem para ontem. O poder de ação é gigante, mas o desafio é não queimar todo o combustível na primeira largada.</p>
+        </div>
+
+        <div id="terra" class="tab-content">
+            <h3>Marte em Signos de Terra</h3>
+            <h4>O Estilo: O Trator de Esteira.</h4>
+            <p>Eles não saem correndo gritando no campo de batalha. Eles planejam. A força aqui é de resistência; a coragem é realista e o poder de ação é focado na construção. Um Marte em Capricórnio, por exemplo, não desiste até chegar ao topo da montanha. É a energia da persistência inabalável.</p>
+        </div>
+
+        <div id="ar" class="tab-content">
+            <h3>Marte em Signos de Ar</h3>
+            <h4>O Estilo: A Guerra de Estratégia e Palavras.</h4>
+            <p>Para os signos de ar, a força está no intelecto e a coragem se manifesta na defesa de ideias. O poder de ação se move através de debates, contatos e inovação. Se você tentar brigar com alguém que tem Marte em Gêmeos, prepare-se para ser derrotado por argumentos cortantes antes mesmo de conseguir levantar a voz.</p>
+        </div>
+
+        <div id="agua" class="tab-content">
+            <h3>Marte em Signos de Água</h3>
+            <h4>O Estilo: O Tsunami Silencioso.</h4>
+            <p>A força aqui é intuitiva e emocional. Eles agem pelos bastidores. Marte em Escorpião é estrategista, cirúrgico e tem um poder de regeneração absurdo. Já em Câncer ou Peixes, a coragem vem do coração: movem montanhas para proteger quem amam ou para defender um ideal maior. É a água que, de gota em gota, fura a rocha mais dura.</p>
+        </div>
+    </div>
+
+    <div class="astrologer-note">
+        ✨ <strong>Nota de Astrólogo:</strong> Se a sua vida parece travada ou morna, talvez seja hora de canalizar o seu Marte interno. Faça um esporte, assuma um risco calculado, tire um projeto antigo da gaveta. Deixe o guerreiro vermelho trabalhar por você! ✨
+    </div>
+
+    <!-- NOVA SEÇÃO: Sugestão de Leitura -->
+    <div class="book-cta">
+        <h3>Pronto para despertar sua verdadeira força?</h3>
+        <p>A leitura expande a mente e afia a espada! Se você sentiu o chamado de Marte e quer transformar essa faísca em um incêndio de realizações, nós temos o mapa do tesouro. Mergulhe nesta leitura transformadora e aprenda a canalizar toda a sua energia para conquistar a vida que você deseja.</p>
+        <a href="https://www.amazon.com.br/dp/B0H4X42851" target="_blank" class="btn-amazon">
+            🔥 Quero conhecer o livro na Amazon
+        </a>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            // Oculta todos os conteúdos das abas
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove a classe active de todos os botões
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Mostra o conteúdo atual e adiciona a classe active no botão clicado
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
